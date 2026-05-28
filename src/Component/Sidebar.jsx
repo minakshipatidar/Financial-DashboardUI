@@ -1,29 +1,29 @@
 import {FaChartPie,FaList,FaLightbulb} from "react-icons/fa"
 
-const Sidebar = ({ setActive, active }) => {
+const Sidebar = ({ setActive, active, showSidebar }) => {
   return (
-    <div className="sidebar">
+    <div className={`sidebar ${showSidebar ? "show" : ""}`}>
       <h2 className="logo">💰 FinDash</h2>
 
       <button
         className={active === "dashboard" ? "active" : ""}
         onClick={() => setActive("dashboard")}
       >
-        <FaChartPie /> Dashboard
+        Dashboard
       </button>
 
       <button
         className={active === "transactions" ? "active" : ""}
         onClick={() => setActive("transactions")}
       >
-        <FaList /> Transactions
+        Transactions
       </button>
 
       <button
         className={active === "insights" ? "active" : ""}
         onClick={() => setActive("insights")}
       >
-        <FaLightbulb /> Insights
+        Insights
       </button>
     </div>
   );

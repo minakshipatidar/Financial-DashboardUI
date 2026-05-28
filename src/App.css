@@ -1,92 +1,122 @@
+/* ===== Base ===== */
 body {
   margin: 0;
   font-family: "Poppins", sans-serif;
   background: #0f172a;
-  color: white;
+  color: #fff;
 }
 
 .app {
   display: flex;
+  min-height: 100vh;
 }
 
-/* Sidebar */
+/* ===== Sidebar ===== */
 .sidebar {
   width: 220px;
   background: #1e293b;
-  height: 100vh;
   padding: 20px;
+  transition: 0.3s;
 }
 
 .sidebar button {
-  display: block;
   width: 100%;
-  margin: 10px 0;
+  margin: 8px 0;
   padding: 10px;
-  background: transparent;
+  background: none;
   border: none;
-  color: white;
+  color: #fff;
   cursor: pointer;
+  text-align: left;
+  border-radius: 6px;
+}
+
+.sidebar button:hover {
+  background: #334155;
 }
 
 .sidebar .active {
   background: #4f46e5;
-  border-radius: 8px;
 }
 
-/* Main */
+/* ===== Main ===== */
 .main {
   flex: 1;
 }
 
-/* Navbar */
+/* ===== Navbar ===== */
 .navbar {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 15px;
   background: #1e293b;
 }
 
-/* Cards */
+/* Menu button */
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ===== Cards ===== */
 .cards {
   display: flex;
-  gap: 20px;
+  gap: 15px;
   margin: 20px;
 }
 
 .card {
+  flex: 1;
   background: #1e293b;
   padding: 20px;
   border-radius: 10px;
-  flex: 1;
 }
 
-/* Table */
+/* ===== Table ===== */
 table {
   width: 100%;
   margin-top: 20px;
   border-collapse: collapse;
 }
 
-td, th {
+th, td {
   padding: 10px;
-  border-bottom: 1px solid gray;
+  border-bottom: 1px solid #444;
 }
 
-/* Insights */
+/* ===== Insights ===== */
 .insight-card {
-  background: #1e293b;
+  margin: 10px 20px;
   padding: 20px;
-  margin: 10px 0;
+  background: #1e293b;
   border-radius: 10px;
 }
 
-/* Responsive */
+
 @media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    height: 100%;
+    z-index: 1000;
+  }
+
+  .sidebar.show {
+    left: 0;
+  }
+
   .cards {
     flex-direction: column;
   }
 
-  .sidebar {
-    display: none;
+  /* 🔥 ADD THIS */
+  .menu-btn {
+    display: block;
   }
 }
